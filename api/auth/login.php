@@ -26,7 +26,7 @@ $password = $_GET['password'] ?? null;
 
 $final_access_line_hash = getPwdHash($email, $password);
 
-$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE email='$email' AND pwd='$final_access_line_hash' LIMIT 1");
+$result = $mysqli->query("SELECT id, first_name, last_name, email, phone, role, departments FROM users WHERE email='$email' AND pwd='$final_access_line_hash' LIMIT 1");
 
 $user = $result->fetch_assoc();
 
@@ -38,6 +38,8 @@ if ($user === null) {
     ]);
     exit;
 }
+
+$user['departments'] = json_decode($user['departments'], true);
 
 $userId = $user['id'];
 $code = rand(100000, 999999);
