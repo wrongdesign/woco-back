@@ -40,5 +40,16 @@ if ($user === null) {
     exit;
 }
 
+$userId = $user['id'];
+$code = rand(100000, 999999);
+$token = hash('SHA256', $code.$email);
+
+$mysqli->query("DELETE FROM session WHERE user_id='$userId'");
+
+$mysqli->query("INSERT INTO session (user_id, token) VALUES ('$userId', '$token')");
+
 header('Content-Type: application/json');
-echo json_encode($user);
+echo json_encode([
+    "user" => $user,
+    "access_token" => $token,
+]);
