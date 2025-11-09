@@ -1,0 +1,43 @@
+<?php
+
+require $_SERVER['DOCUMENT_ROOT'].'/api/read-db.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    http_response_code(405);
+    echo json_encode([
+        'status' => 405,
+        'message' => 'Method Not Allowed',
+    ]);
+    exit;
+}
+
+if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
+    http_response_code(500);
+    echo json_encode([
+        "status" => 500,
+        "message" => "Ошибка подключения к базе данных"
+    ]);
+    exit;
+}
+
+$email = $_GET['email'] ?? null;
+
+$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE email='$email'");
+
+$user = $result->fetch_assoc();
+
+if ($user === null) {
+    http_response_code(404);
+    echo json_encode([
+        'status' => 404,
+        'message' => 'Пользователь не найден',
+    ]);
+    exit;
+}
+
+header('Content-Type: application/json');
+echo json_encode([
+    "user" => $user,
+    "access_toke" => "",
+]);
+
