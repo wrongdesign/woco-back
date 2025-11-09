@@ -27,7 +27,7 @@ $final_access_line = $email.$password;
 
 $final_access_line_hash = hash('SHA256', $final_access_line);
 
-$result = $mysqli->query("SELECT id, first_name, lastname, email, phone FROM users WHERE email='$email' AND pwd='$password' LIMIT 1");
+$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE email='$email' AND pwd='$password' LIMIT 1");
 
 $user = $result->fetch_assoc();
 
