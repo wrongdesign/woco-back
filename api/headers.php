@@ -48,7 +48,7 @@ function getUserId($headers)
 
 $userId = getUserId($headers);
 
-$result = $mysqli->query("SELECT id FROM session WHERE user_id='$userId' AND token='$token'");
+$result = $mysqli->query("SELECT user_id FROM session WHERE user_id='$userId' AND token='$token'");
 
 $tokenCheck = $result->fetch_assoc();
 
