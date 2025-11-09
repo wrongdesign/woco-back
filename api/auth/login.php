@@ -1,6 +1,7 @@
 <?php
 
 require $_SERVER['DOCUMENT_ROOT'].'/api/read-db.php';
+require $_SERVER['DOCUMENT_ROOT'].'/api/utils/utils.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     http_response_code(405);
@@ -23,11 +24,9 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
 $email = $_GET['email'] ?? null;
 $password = $_GET['password'] ?? null;
 
-$final_access_line = $email.$password;
+$final_access_line_hash = getPwdHash($email, $password);
 
-$final_access_line_hash = hash('SHA256', $final_access_line);
-
-$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE email='$email' AND pwd='$password' LIMIT 1");
+$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE email='$email' AND pwd='$final_access_line_hash' LIMIT 1");
 
 $user = $result->fetch_assoc();
 
