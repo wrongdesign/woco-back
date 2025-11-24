@@ -18,7 +18,16 @@ $creator = $data['creator'] ?? "";
 
 checkFields([$title, $description, $priority, $services, $department, $deadline, $estimate, $creator]);
 
-$mysqli->query("INSERT INTO tasks (title, status, priority, creator, department) VALUES ('$title', 'pending', '$priority', '$creator', '$department')");
+$stmt = $mysqli -> prepare("INSERT INTO tasks (title, status, priority, creator, department) VALUES (?, ?, ?, ?, ?)");
+$stmt -> bind_param("sssss", $title, 'pending', $priority, $creator, $department);
+$stmt -> execute();
+$insertedId = $stmt->insert_id;
+$stmt -> close();
+
+$stmt = $mysqli -> prepare("INSERT INTO task_details (task_id, service, deadline, estimate) VALUES (?, ?, ?, ?)");
+$stmt = bind_param("ssss", $insertedId, $services, $deadline, $estimate);
+$stmt -> execute();
+$stmt -> close();
 
 header('Content-Type: application/json');
 http_response_code(204);
