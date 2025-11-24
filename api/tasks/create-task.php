@@ -32,4 +32,7 @@ $stmt -> execute();
 $stmt -> close();
 
 header('Content-Type: application/json');
-http_response_code(204);
+http_response_code(200);
+echo json_encode([
+    "task_id" => $insertedId,
+]);
