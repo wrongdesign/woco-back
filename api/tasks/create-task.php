@@ -10,22 +10,24 @@ $data = json_decode($json, true);
 $title = $data['title'] ?? "";
 $description = $data['description'] ?? "";
 $priority = $data['priority'] ?? "";
-$services = $data['services'] ?? "";
+$service = $data['service'] ?? "";
 $department = $data['department'] ?? "";
 $deadline = $data['deadline'] ?? "";
 $estimate = $data['estimate'] ?? "";
 $creator = $data['creator'] ?? "";
 
-checkFields([$title, $description, $priority, $services, $department, $deadline, $estimate, $creator]);
+checkFields([$title, $description, $priority, $service, $department, $deadline, $estimate, $creator]);
+
+$status = "pending";
 
 $stmt = $mysqli -> prepare("INSERT INTO tasks (title, status, priority, creator, department) VALUES (?, ?, ?, ?, ?)");
-$stmt -> bind_param("sssss", $title, 'pending', $priority, $creator, $department);
+$stmt -> bind_param("sssss", $title, $status, $priority, $creator, $department);
 $stmt -> execute();
 $insertedId = $stmt->insert_id;
 $stmt -> close();
 
 $stmt = $mysqli -> prepare("INSERT INTO task_details (task_id, service, deadline, estimate) VALUES (?, ?, ?, ?)");
-$stmt = bind_param("ssss", $insertedId, $services, $deadline, $estimate);
+$stmt -> bind_param("ssss", $insertedId, $service, $deadline, $estimate);
 $stmt -> execute();
 $stmt -> close();
 
