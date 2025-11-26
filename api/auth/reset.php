@@ -38,6 +38,6 @@ if ($user === null) {
 header('Content-Type: application/json');
 echo json_encode([
     "user" => $user,
-    "access_toke" => "",
+    "access_token" => "",
 ]);
 
