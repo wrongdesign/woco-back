@@ -2,6 +2,7 @@
 
 require $_SERVER['DOCUMENT_ROOT'] . '/api/read-db.php';
 require $_SERVER['DOCUMENT_ROOT'] . '/api/headers.php';
+require $_SERVER['DOCUMENT_ROOT'] . '/api/utils/utils.php';
 
 $ids = $_GET['ids'];
 
