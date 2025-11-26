@@ -3,6 +3,8 @@
 require $_SERVER['DOCUMENT_ROOT'] . '/api/read-db.php';
 require $_SERVER['DOCUMENT_ROOT'] . '/api/headers.php';
 
+$ids = $_GET['ids'];
+
 if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     http_response_code(500);
     echo json_encode([
@@ -12,7 +14,14 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     exit;
 }
 
-$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users");
+$idsArray = [];
+if ($ids) {
+    $idsArray = separateStringToArray($ids);
+}
+
+$idsString = arrayToQueryString($idsArray, $mysqli);
+
+$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE id IN ('$idsString')");
 
 $admins = [];
 
