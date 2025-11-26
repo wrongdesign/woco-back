@@ -19,8 +19,7 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
 
 $departmentIds = [];
 if ($departments) {
-    $departmentIds = array_map('intval', explode(',', $departments));
-    $departmentIds = array_filter($departmentIds);
+    $departmentIds = separateStringToArray($departments);
 }
 
 $conditions = [];
@@ -49,7 +48,7 @@ switch ($role) {
                 }
 
                 if (!empty($headDeptIds)) {
-                    $headIdsString = implode("','", array_map([$mysqli, 'real_escape_string'], $headDeptIds));
+                    $headIdsString = arrayToQueryString($headDeptIds, $mysqli);
                     $conditions[] = "department IN ('$headIdsString')";
                 }
             }
@@ -65,8 +64,7 @@ switch ($role) {
 }
 
 if (!empty($departmentIds) && $role !== 'admin') {
-    $escapedIds = array_map([$mysqli, 'real_escape_string'], $departmentIds);
-    $idsString = implode("','", $escapedIds);
+    $idsString = arrayToQueryString($departmentIds, $mysqli);
     $conditions[] = "department IN ('$idsString')";
 }
 

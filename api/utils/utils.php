@@ -19,3 +19,15 @@ function checkFields($fields): void
         }
     }
 }
+
+function separateStringToArray($string): array
+{
+    $array = array_map('intval', explode(',', $string));
+    return array_filter($array);
+}
+
+function arrayToQueryString($array, $mysqli): string
+{
+    $additionalArray = array_map([$mysqli, 'real_escape_string'], $array);
+    return implode("','", $additionalArray);
+}
