@@ -70,9 +70,9 @@ if (!empty($departmentIds) && $role !== 'admin') {
 
 if (!empty($conditions)) {
     $whereClause = "WHERE " . implode(" AND ", $conditions);
-    $query = "SELECT * FROM tasks $whereClause";
+    $query = "SELECT * FROM tasks $whereClause ORDER BY created_at DESC";
 } else {
-    $query = "SELECT * FROM tasks";
+    $query = "SELECT * FROM tasks ORDER BY created_at DESC";
 }
 
 $result = $mysqli->query($query);
