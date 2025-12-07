@@ -2,9 +2,12 @@
 
 require $_SERVER['DOCUMENT_ROOT'].'/api/read-db.php';
 require $_SERVER['DOCUMENT_ROOT'].'/api/headers.php';
+require $_SERVER['DOCUMENT_ROOT'].'/api/utils/utils.php';
 
 $task_id = $_GET['task_id'] ?? "";
 $file_id = $_GET['file_id'] ?? "";
+
+checkFields([$task_id, $file_id]);
 
 $result = $mysqli->query("SELECT * FROM files WHERE task_id='$task_id' AND id='$file_id'");
 

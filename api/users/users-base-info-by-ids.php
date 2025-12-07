@@ -6,6 +6,8 @@ require $_SERVER['DOCUMENT_ROOT'] . '/api/utils/utils.php';
 
 $ids = $_GET['ids'];
 
+checkFields([$ids]);
+
 if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     http_response_code(500);
     echo json_encode([
