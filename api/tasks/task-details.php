@@ -19,5 +19,17 @@ if (!$result && !$result->num_rows > 0) {
     exit;
 }
 
-echo json_encode($result->fetch_assoc());
+$details = $result->fetch_assoc();
 
+$files = [];
+
+$files_result = $mysqli->query("SELECT file_name FROM files WHERE task_id='$task_id'");
+
+if ($files_result && $files_result->num_rows > 0) {
+    while ($row = $files_result->fetch_assoc()) {
+        $files[] = $row['file_name'];
+    }
+}
+
+$combined = array_merge($details, ['files' => $files]);
+echo json_encode($combined);
