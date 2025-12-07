@@ -26,8 +26,8 @@ $stmt -> execute();
 $insertedId = $stmt->insert_id;
 $stmt -> close();
 
-$stmt = $mysqli -> prepare("INSERT INTO task_details (task_id, service, deadline, estimate) VALUES (?, ?, ?, ?)");
-$stmt -> bind_param("ssss", $insertedId, $service, $deadline, $estimate);
+$stmt = $mysqli -> prepare("INSERT INTO task_details (task_id, service, deadline, estimate, description) VALUES (?, ?, ?, ?, ?)");
+$stmt -> bind_param("ssss", $insertedId, $service, $deadline, $estimate, $description);
 $stmt -> execute();
 $stmt -> close();
 
