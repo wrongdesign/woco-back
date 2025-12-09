@@ -23,11 +23,11 @@ $details = $result->fetch_assoc();
 
 $files = [];
 
-$files_result = $mysqli->query("SELECT file_name FROM files WHERE task_id='$task_id'");
+$files_result = $mysqli->query("SELECT id, file_name FROM files WHERE task_id='$task_id'");
 
 if ($files_result && $files_result->num_rows > 0) {
     while ($row = $files_result->fetch_assoc()) {
-        $files[] = $row['file_name'];
+        $files[] = $row;
     }
 }
 
