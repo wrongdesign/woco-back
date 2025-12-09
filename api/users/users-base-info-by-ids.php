@@ -4,9 +4,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/api/read-db.php';
 require $_SERVER['DOCUMENT_ROOT'] . '/api/headers.php';
 require $_SERVER['DOCUMENT_ROOT'] . '/api/utils/utils.php';
 
-$ids = $_GET['ids'];
-
-checkFields([$ids]);
+$ids = $_GET['ids'] ?? null;
 
 if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     http_response_code(500);
@@ -17,14 +15,17 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     exit;
 }
 
-$idsArray = [];
-if ($ids) {
+$query = "SELECT id, first_name, last_name, email, phone FROM users";
+
+if ($ids && trim($ids) !== '') {
     $idsArray = separateStringToArray($ids);
+    if (!empty($idsArray)) {
+        $idsString = arrayToQueryString($idsArray, $mysqli);
+        $query .= " WHERE id IN ($idsString)";
+    }
 }
 
-$idsString = arrayToQueryString($idsArray, $mysqli);
-
-$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE id IN ('$idsString')");
+$result = $mysqli->query($query);
 
 $admins = [];
 
