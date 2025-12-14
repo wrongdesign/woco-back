@@ -6,6 +6,8 @@ require $_SERVER['DOCUMENT_ROOT'] . '/api/utils/utils.php';
 
 $task_id = $_GET['task_id'] ?? null;
 
+checkFields([$task_id]);
+
 if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     http_response_code(500);
     echo json_encode([
