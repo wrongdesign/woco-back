@@ -56,6 +56,7 @@ try {
     
     $shouldUpdateStatus = false;
     if (isset($data['executor'])) {
+        detailedFieldCheck($data['executor'], "Исполнителя невозможно удалить.");
         if (empty($currentExecutor) && !empty($data['executor'])) {
             $shouldUpdateStatus = true;
         }
