@@ -48,7 +48,7 @@ try {
     
     [$taskSql, $taskParams, $taskTypes] = buildUpdateQuery(
         'tasks',
-        ['title', 'priority', 'department'],
+        ['title', 'priority', 'department', 'executor'],
         $data,
         'id',
         $id
