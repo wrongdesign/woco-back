@@ -15,7 +15,7 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     exit;
 }
 
-$query = "SELECT id, first_name, last_name, email, phone FROM users";
+$query = "SELECT id, first_name, last_name, email, phone, role, departments FROM users";
 
 if ($ids && trim($ids) !== '') {
     $idsArray = separateStringToArray($ids);
@@ -31,6 +31,7 @@ $admins = [];
 
 if ($result && $result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
+        $row['departments'] = json_decode($row['departments'], true);
         $admins[] = $row;
     }
 }
