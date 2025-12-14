@@ -46,10 +46,33 @@ try {
         return [$sql, $params, $types];
     }
     
+    $checkExecutorSql = "SELECT executor FROM tasks WHERE id = ?";
+    $checkStmt = $mysqli->prepare($checkExecutorSql);
+    $checkStmt->bind_param('i', $id);
+    $checkStmt->execute();
+    $checkStmt->bind_result($currentExecutor);
+    $checkStmt->fetch();
+    $checkStmt->close();
+    
+    $shouldUpdateStatus = false;
+    if (isset($data['executor'])) {
+        if (empty($currentExecutor) && !empty($data['executor'])) {
+            $shouldUpdateStatus = true;
+        }
+    }
+    
+    $taskFields = ['title', 'priority', 'department', 'executor'];
+    $taskData = $data;
+    
+    if ($shouldUpdateStatus) {
+        $taskFields[] = 'status';
+        $taskData['status'] = 'active';
+    }
+    
     [$taskSql, $taskParams, $taskTypes] = buildUpdateQuery(
         'tasks',
-        ['title', 'priority', 'department', 'executor'],
-        $data,
+        $taskFields,
+        $taskData,
         'id',
         $id
     );
