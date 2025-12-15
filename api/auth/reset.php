@@ -22,7 +22,7 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
 
 $email = $_GET['email'] ?? null;
 
-$result = $mysqli->query("SELECT id, first_name, last_name, email, phone FROM users WHERE email='$email'");
+$result = $mysqli->query("SELECT id FROM users WHERE email='$email'");
 
 $user = $result->fetch_assoc();
 
@@ -35,9 +35,14 @@ if ($user === null) {
     exit;
 }
 
+$user_id = $user['id'];
+
+$mysqli->query("DELETE FROM session WHERE user_id='$user_id'");
+
+$mysqli->query("INSERT INTO session (user_id, otp) VALUES ('$user_id', '111111')");
+
 header('Content-Type: application/json');
 echo json_encode([
-    "user" => $user,
-    "access_token" => "",
+    "user_id" => $user_id,
 ]);
 
