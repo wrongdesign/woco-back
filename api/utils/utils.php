@@ -58,3 +58,23 @@ function arrayToQueryString($array, $mysqli): string
     $additionalArray = array_map([$mysqli, 'real_escape_string'], $array);
     return implode("','", $additionalArray);
 }
+
+function buildCommentTree($comments) {
+    $tree = [];
+    $map = [];
+    
+    foreach ($comments as $comment) {
+        $map[$comment['id']] = $comment;
+        $map[$comment['id']]['replies'] = [];
+    }
+    
+    foreach ($comments as $comment) {
+        if ($comment['parent_id'] && isset($map[$comment['parent_id']])) {
+            $map[$comment['parent_id']]['replies'][] = &$map[$comment['id']];
+        } elseif (!$comment['parent_id']) {
+            $tree[] = &$map[$comment['id']];
+        }
+    }
+    
+    return $tree;
+}
