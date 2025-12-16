@@ -71,12 +71,12 @@ function getUserFromDesctructureComment($comment) {
     ];
 }
 
-function structuredComment($comment, $readyUser) {
+function structuredComment($comment) {
     return [
         'id' => $comment['id'],
         'task_id' => $comment['task_id'],
         'content' => $comment['content'],
-        'author' => $readyUser,
+        'author' => getUserFromDesctructureComment($comment),
         'created_at' => $comment['created_at'],
         'updated_at' => $comment['updated_at'] ?? null,
         'is_edited' => (bool)($comment['is_edited'] ?? 0),
@@ -89,10 +89,8 @@ function buildCommentTree($comments) {
     $tree = [];
     $map = [];
     
-    foreach ($comments as $comment) {
-        $author = getUserFromDesctructureComment($comment);
-        
-        $structuredComment = structuredComment($comment, $author);
+    foreach ($comments as $comment) {        
+        $structuredComment = structuredComment($comment);
         
         $map[$comment['id']] = $structuredComment;
     }
