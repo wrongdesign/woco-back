@@ -64,15 +64,36 @@ function buildCommentTree($comments) {
     $map = [];
     
     foreach ($comments as $comment) {
-        $map[$comment['id']] = $comment;
-        $map[$comment['id']]['replies'] = [];
+        $author = [
+            'id' => $comment['user_id'] ?? null,
+            'first_name' => $comment['first_name'] ?? '',
+            'last_name' => $comment['last_name'] ?? '',
+            'email' => $comment['email'] ?? '',
+            'phone' => $comment['phone'] ?? '',
+            'role' => $comment['role'] ?? '',
+            'departments' => isset($comment['departments']) ? json_decode($comment['departments'], true) : []
+        ];
+        
+        $structuredComment = [
+            'id' => $comment['id'],
+            'task_id' => $comment['task_id'],
+            'content' => $comment['content'],
+            'author' => $author,
+            'created_at' => $comment['created_at'],
+            'updated_at' => $comment['updated_at'] ?? null,
+            'is_edited' => (bool)($comment['is_edited'] ?? 0),
+            'parent_id' => $comment['parent_id'] ?? null,
+            'replies' => []
+        ];
+        
+        $map[$comment['id']] = $structuredComment;
     }
     
-    foreach ($comments as $comment) {
+    foreach ($map as $commentId => $comment) {
         if ($comment['parent_id'] && isset($map[$comment['parent_id']])) {
-            $map[$comment['parent_id']]['replies'][] = &$map[$comment['id']];
+            $map[$comment['parent_id']]['replies'][] = &$map[$commentId];
         } elseif (!$comment['parent_id']) {
-            $tree[] = &$map[$comment['id']];
+            $tree[] = &$map[$commentId];
         }
     }
     
