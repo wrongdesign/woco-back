@@ -59,32 +59,40 @@ function arrayToQueryString($array, $mysqli): string
     return implode("','", $additionalArray);
 }
 
+function getUserFromDesctructureComment($comment) {
+    return [
+        'id' => $comment['user_id'] ?? null,
+        'first_name' => $comment['first_name'] ?? '',
+        'last_name' => $comment['last_name'] ?? '',
+        'email' => $comment['email'] ?? '',
+        'phone' => $comment['phone'] ?? '',
+        'role' => $comment['role'] ?? '',
+        'departments' => isset($comment['departments']) ? json_decode($comment['departments'], true) : []
+    ];
+}
+
+function structuredComment($comment, $readyUser) {
+    return [
+        'id' => $comment['id'],
+        'task_id' => $comment['task_id'],
+        'content' => $comment['content'],
+        'author' => $readyUser,
+        'created_at' => $comment['created_at'],
+        'updated_at' => $comment['updated_at'] ?? null,
+        'is_edited' => (bool)($comment['is_edited'] ?? 0),
+        'parent_id' => $comment['parent_id'] ?? null,
+        'replies' => []
+    ];
+}
+
 function buildCommentTree($comments) {
     $tree = [];
     $map = [];
     
     foreach ($comments as $comment) {
-        $author = [
-            'id' => $comment['user_id'] ?? null,
-            'first_name' => $comment['first_name'] ?? '',
-            'last_name' => $comment['last_name'] ?? '',
-            'email' => $comment['email'] ?? '',
-            'phone' => $comment['phone'] ?? '',
-            'role' => $comment['role'] ?? '',
-            'departments' => isset($comment['departments']) ? json_decode($comment['departments'], true) : []
-        ];
+        $author = getUserFromDesctructureComment($comment);
         
-        $structuredComment = [
-            'id' => $comment['id'],
-            'task_id' => $comment['task_id'],
-            'content' => $comment['content'],
-            'author' => $author,
-            'created_at' => $comment['created_at'],
-            'updated_at' => $comment['updated_at'] ?? null,
-            'is_edited' => (bool)($comment['is_edited'] ?? 0),
-            'parent_id' => $comment['parent_id'] ?? null,
-            'replies' => []
-        ];
+        $structuredComment = structuredComment($comment, $author);
         
         $map[$comment['id']] = $structuredComment;
     }
