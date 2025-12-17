@@ -63,8 +63,8 @@ if ($mysqli->query($sql)) {
     
     if ($result && $comment = $result->fetch_assoc()) {
         $comment = structuredComment($comment);
-        header('Content-Type: application/json');
-        echo json_encode($comment);
+        http_response_code(204);
+        exit;
     } else {
         http_response_code(500);
         echo json_encode([
