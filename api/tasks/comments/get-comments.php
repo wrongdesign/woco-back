@@ -37,7 +37,7 @@ $query = "SELECT
             FROM task_comments tc
             LEFT JOIN users u ON tc.author_id = u.id
             WHERE tc.task_id = '$task_id'
-            ORDER BY tc.created_at ASC";
+            ORDER BY tc.created_at DESC";
 
 $result = $mysqli->query($query);
 
