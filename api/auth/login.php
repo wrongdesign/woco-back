@@ -26,7 +26,7 @@ $password = $_GET['password'] ?? null;
 
 $final_access_line_hash = getPwdHash($email, $password);
 
-$result = $mysqli->query("SELECT id FROM users WHERE email='$email' AND pwd='$final_access_line_hash' LIMIT 1");
+$result = $mysqli->query("SELECT id, status FROM users WHERE email='$email' AND pwd='$final_access_line_hash' LIMIT 1");
 
 $user = $result->fetch_assoc();
 
@@ -35,6 +35,15 @@ if ($user === null) {
     echo json_encode([
         'status' => 404,
         'message' => 'Авторизационные данные неверные',
+    ]);
+    exit;
+}
+
+if ($user['status'] == "block") {
+    http_response_code(404);
+    echo json_encode([
+        'status' => 404,
+        'message' => 'Аккаунт заблокирован',
     ]);
     exit;
 }

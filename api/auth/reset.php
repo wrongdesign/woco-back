@@ -22,7 +22,7 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
 
 $email = $_GET['email'] ?? null;
 
-$result = $mysqli->query("SELECT id FROM users WHERE email='$email'");
+$result = $mysqli->query("SELECT id, status FROM users WHERE email='$email'");
 
 $user = $result->fetch_assoc();
 
@@ -31,6 +31,15 @@ if ($user === null) {
     echo json_encode([
         'status' => 404,
         'message' => 'Пользователь не найден',
+    ]);
+    exit;
+}
+
+if ($user['status'] == "block") {
+    http_response_code(404);
+    echo json_encode([
+        'status' => 404,
+        'message' => 'Аккаунт заблокирован',
     ]);
     exit;
 }
