@@ -45,7 +45,7 @@ if (!$result) {
     http_response_code(500);
     echo json_encode([
         'status' => 500,
-        'message' => 'Ошибка полдучения списка комментариев.',
+        'message' => 'Ошибка получения списка комментариев.',
     ]);
     exit;
 }
