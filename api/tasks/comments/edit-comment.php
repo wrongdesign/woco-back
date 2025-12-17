@@ -29,7 +29,7 @@ $content = $data['content'] ?? null;
 
 checkFields([$comment_id, $task_id, $content]);
 
-$result = $mysqli->query("UPDATE task_comments SET content='$content' WHERE id='$comment_id' AND task_id=='$task_id'");
+$result = $mysqli->query("UPDATE task_comments SET content='$content' WHERE id='$comment_id' AND task_id='$task_id'");
 
 if (!$result) {
     http_response_code(500);
