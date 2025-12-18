@@ -15,7 +15,7 @@ if (!isset($mysqli) || !($mysqli instanceof mysqli)) {
     exit;
 }
 
-$query = "SELECT id, first_name, last_name, email, phone, role, departments FROM users";
+$query = "SELECT id, first_name, last_name, email, phone, role, departments, status FROM users";
 
 if ($ids && trim($ids) !== '') {
     $idsArray = separateStringToArray($ids);
