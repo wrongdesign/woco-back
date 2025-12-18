@@ -51,7 +51,6 @@ switch ($type) {
         $phone = $data['phone'] ?? null;
         $role = $data['role'] ?? null;
         $departments = $data['departments'] ?? null;
-        $status = $data['status'] ?? null;
 
         checkFields([$id]);
 
