@@ -10,7 +10,7 @@ $limit = $_GET['limit'] ?? null;
 
 checkFields([$role, $limit]);
 
-$query = "SELECT id, first_name, last_name, email, phone, role, departments FROM users WHERE role='$role' ORDER BY RAND() LIMIT ".intval($limit);
+$query = "SELECT id, first_name, last_name, email, phone, role, departments, status FROM users WHERE role='$role' ORDER BY RAND() LIMIT ".intval($limit);
 
 $result = $mysqli->query($query);
 
