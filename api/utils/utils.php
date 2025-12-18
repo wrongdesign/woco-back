@@ -105,3 +105,14 @@ function buildCommentTree($comments) {
     
     return $tree;
 }
+
+function methodCheck($checker) {
+    if ($checker) {
+        http_response_code(405);
+        echo json_encode([
+            'status' => 405,
+            'message' => 'Method Not Allowed',
+        ]);
+        exit;
+    }
+}
