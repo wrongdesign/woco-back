@@ -27,9 +27,23 @@ $insertedId = $stmt->insert_id;
 $stmt -> close();
 
 $stmt = $mysqli -> prepare("INSERT INTO task_details (task_id, service, deadline, estimate, description) VALUES (?, ?, ?, ?, ?)");
-$stmt -> bind_param("ssss", $insertedId, $service, $deadline, $estimate, $description);
+$stmt -> bind_param("sssss", $insertedId, $service, $deadline, $estimate, $description);
 $stmt -> execute();
 $stmt -> close();
+
+$result = $mysqli->query("SELECT first_name, last_name FROM users WHERE id='$creator'");
+
+$message = "";
+
+if ($result) {
+    $user = $result->fetch_assoc();
+
+    $message = $user['first_name']." ".$user['last_name']." создал задачу №$insertedId - $title";
+} else {
+    $message = "Создана задача №$insertedId - $title";
+}
+
+$mysqli->query("INSERT INTO task_history (task_id, operation) VALUES ('$insertedId', '$message')");
 
 header('Content-Type: application/json');
 http_response_code(200);
