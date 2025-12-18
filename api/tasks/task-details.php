@@ -31,5 +31,5 @@ if ($files_result && $files_result->num_rows > 0) {
     }
 }
 
-$combined = array_merge($details, ['files' => $files]);
+$combined = array_merge($details ?? [], ['files' => $files]);
 echo json_encode($combined);
