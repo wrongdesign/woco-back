@@ -43,7 +43,7 @@ if ($result) {
     $message = "Создана задача №$insertedId - $title";
 }
 
-$mysqli->query("INSERT INTO task_history (task_id, operation) VALUES ('$insertedId', '$message')");
+$mysqli->query("INSERT INTO task_history (task_id, title, operation) VALUES ('$insertedId', 'Создание задачи', '$message')");
 
 header('Content-Type: application/json');
 http_response_code(200);
