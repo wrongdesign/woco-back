@@ -101,6 +101,10 @@ try {
     }
     
     $mysqli->commit();
+
+    $message = "Задача успешно отредактирована";
+
+    $mysqli->query("INSERT INTO task_history (task_id, title, operation) VALUES ('$id', 'Редактирование задачи', '$message')");
     
     http_response_code(200);
     echo json_encode([
