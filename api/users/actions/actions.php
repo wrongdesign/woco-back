@@ -19,9 +19,9 @@ $type = $data['type'] ?? null;
 
 checkFields([$type]);
 
-$query = '';
+$query = "";
 
-$error = '';
+$error = "";
 
 switch ($type) {
     case "create":
@@ -35,6 +35,19 @@ switch ($type) {
         $departments = $data['departments'] ?? null;
 
         checkFields([$first_name, $last_name, $email, $phone, $role, $departments]);
+
+        $emailCheck = $mysqli->query("SELECT id FROM users WHERE email = '$email'");
+            
+        if ($emailCheck->num_rows > 0) {
+            http_response_code(400);
+            echo json_encode([
+                'status' => 400,
+                'message' => 'Email уже используется другим пользователем',
+            ]);
+            exit;
+        }
+
+        $departments = json_encode($departments);
 
         $query = "INSERT INTO users (first_name, last_name, email, phone, role, departments) VALUES 
         ('$first_name', '$last_name', '$email', '$phone', '$role', '$departments')";
@@ -56,7 +69,7 @@ switch ($type) {
 
         $checkUser = $mysqli->query("SELECT id FROM users WHERE id = '$id'");
         
-        if ($checkResult->num_rows === 0) {
+        if ($checkUser->num_rows === 0) {
             http_response_code(404);
             echo json_encode([
                 'status' => 404,
@@ -78,7 +91,7 @@ switch ($type) {
                 ]);
                 exit;
             }
-        } else {
+
             $updateFields[] = "email = '$email'";
         }
 
@@ -87,11 +100,11 @@ switch ($type) {
         }
 
         if ($last_name !== null) {
-            $updateFields[] = "last_name = '$last_name";
+            $updateFields[] = "last_name = '$last_name'";
         }
 
         if ($phone !== null) {
-            $updateFields[] = "phone = '$phone";
+            $updateFields[] = "phone = '$phone'";
         }
 
         if ($role !== null) {
@@ -105,7 +118,7 @@ switch ($type) {
             $updateFields[] = "departments = '$departments'";
         }
 
-        if (count($params) === 0) {
+        if (count($updateFields) === 0) {
             http_response_code(400);
             echo json_encode([
                 'status' => 400,
