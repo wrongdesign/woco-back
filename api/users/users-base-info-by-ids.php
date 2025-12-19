@@ -21,7 +21,7 @@ if ($ids && trim($ids) !== '') {
     $idsArray = separateStringToArray($ids);
     if (!empty($idsArray)) {
         $idsString = arrayToQueryString($idsArray, $mysqli);
-        $query .= " WHERE id IN ($idsString)";
+        $query .= " WHERE id IN ('$idsString')";
     }
 }
 
