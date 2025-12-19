@@ -11,10 +11,10 @@ $data = json_decode($json, true);
 
 $task_id = $data['task_id'] ?? null;
 $hours = $data['hours'] ?? null;
-$minuties = $data['minuties'] ?? null;
+$minutes = $data['minutes'] ?? null;
 $comment = $data['comment'] ?? null;
 
-checkFields([$task_id, $hours ?? $minuties ?? $comment]);
+checkFields([$task_id, $hours ?? $minutes ?? $comment]);
 
 $params = "task_id";
 $values =  "'$task_id'";
@@ -27,10 +27,10 @@ if ($hours) {
     $message .= "$hours часов ";
 }
 
-if ($minuties) {
-    $params .= ", minuties";
-    $values .=  ", '$minuties'";
-    $message .= "$minuties минут.";
+if ($minutes) {
+    $params .= ", minutes";
+    $values .=  ", '$minutes'";
+    $message .= "$minutes минут.";
 }
 
 if ($comment) {
