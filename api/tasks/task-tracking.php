@@ -38,7 +38,7 @@ if ($minutes) {
 if ($comment) {
     $params .= ", comment";
     $values .=  ", '$comment'";
-    $message .= "Действия - $comment";
+    $message .= " Действия - $comment";
 }
 
 $result = $mysqli->query("INSERT INTO task_trackings ($params) VALUES ($values)");
