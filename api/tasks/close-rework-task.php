@@ -19,10 +19,10 @@ $qeury = "";
 $message = "";
 
 switch($status) {
-    case "active": $query = "UPDATE tasks SET status='closed' WHERE id='$task_id'";
+    case "active": $query = "UPDATE tasks SET status='closed', closed=CURRENT_TIMESTAMP() WHERE id='$task_id'";
     $message = "Задача закрывается";
     break;
-    case "closed": $query = "UPDATE tasks SET status='active' WHERE id='$task_id'";
+    case "closed": $query = "UPDATE tasks SET status='active', closed=NULL WHERE id='$task_id'";
     $message = "Задача возвращается в работу";
     break;
     default: http_response_code(404);
