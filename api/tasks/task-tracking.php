@@ -10,16 +10,18 @@ $json = file_get_contents('php://input');
 $data = json_decode($json, true);
 
 $task_id = $data['task_id'] ?? null;
+$user_id = $data['user_id'] ?? null;
+$user_name = $data['user_name'] ?? null;
 $hours = $data['hours'] ?? null;
 $minutes = $data['minutes'] ?? null;
 $comment = $data['comment'] ?? null;
 
-checkFields([$task_id, $hours ?? $minutes ?? $comment]);
+checkFields([$task_id, $user_id, $hours ?? $minutes ?? $comment]);
 
-$params = "task_id";
-$values =  "'$task_id'";
+$params = "task_id, user_id";
+$values =  "'$task_id', '$user_id'";
 
-$message = "Трудозатрата: ";
+$message = "Пользователь - $user_name. Трудозатрата - ";
 
 if ($hours) {
     $params .= ", hours";
@@ -36,7 +38,7 @@ if ($minutes) {
 if ($comment) {
     $params .= ", comment";
     $values .=  ", '$comment'";
-    $message .= "Действия: $comment";
+    $message .= "Действия - $comment";
 }
 
 $result = $mysqli->query("INSERT INTO task_trackings ($params) VALUES ($values)");
